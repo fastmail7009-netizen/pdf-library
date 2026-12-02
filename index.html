@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="bauhaus">
+  <title>INDUSTRIAL HAZARD SDS BOOK — Safety Data Sheet Master Binder</title>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and binder surfaces (Physical Safety Yellow SDS Binder) */
+      --background: #ffd400;
+      --surface-container-low: #ffffff;
+      --surface-container: #fff7cc;
+      --surface-container-high: #ffe866;
+
+      /* Ink */
+      --on-surface: #111111;
+      --on-surface-variant: #3b3b3b;
+
+      /* Lines */
+      --outline: #111111;
+      --outline-variant: #c9b438;
+
+      /* Accents */
+      --primary: #111111;
+      --on-primary: #ffffff;
+      --primary-container: #ffd400;
+      --on-primary-container: #111111;
+      --secondary: #c41220;
+      --on-secondary: #ffffff;
+      --tertiary: #111111;
+      --error: #a3000e;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #136f32;
+      --warning: #8a5300;
+      --focus: #0044cc;
+
+      /* Data series */
+      --data-1: #c41220;
+      --data-2: #111111;
+      --data-3: #8a5300;
+      --data-4: #136f32;
+      --data-context: #b8a84b;
+
+      /* Typography — Times New Roman throughout */
+      --font-headline: 'Times New Roman', Times, serif;
+      --font-body: 'Times New Roman', Times, serif;
+      --font-label: 'Times New Roman', Times, serif;
+
+      /* Type scale */
+      --display-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.5rem;
+
+      /* Style effects */
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --border-thin: 1px solid var(--outline);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 4px solid var(--outline);
+      --hazard-stripes: repeating-linear-gradient(
+        -45deg,
+        var(--secondary) 0 18px,
+        var(--background) 18px 36px
+      );
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      color: var(--on-surface);
+      background: var(--background);
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* Outer Physical Binder Hazard Border Frame */
+    .hazard-outer-frame {
+      min-height: 100vh;
+      padding: var(--space-lg);
+      background-image: var(--hazard-stripes);
+    }
+
+    .binder-face {
+      max-width: 1320px;
+      margin: 0 auto;
+      background: var(--background);
+      border: var(--rule-heavy);
+      box-shadow: var(--offset-shadow);
+      padding: var(--space-lg);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Binder Header */
+    .binder-header {
+      background: var(--background);
+      border-bottom: var(--rule-heavy);
+      padding-bottom: var(--space-lg);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .logo-frame {
+      background: var(--surface-container-low);
+      border: var(--border-thick);
+      box-shadow: var(--offset-shadow-sm);
+      padding: var(--space-sm);
+      width: 156px;
+      height: 98px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .brand-logo-img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-logo-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+    }
+    .brand-logo-fallback[hidden] { display: none; }
+
+    .header-center {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .sds-badge {
+      display: inline-block;
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border: var(--border-thick);
+      box-shadow: var(--offset-shadow-sm);
+      padding: var(--space-xs) var(--space-xl);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(2.1rem, 1.7rem + 1.8vw, 3.1rem);
+      line-height: 1;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      user-select: none;
+    }
+
+    .binder-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: 0.02em;
+      color: var(--on-surface);
+      text-transform: uppercase;
+    }
+
+    .binder-subtitle {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      letter-spacing: 0.03em;
+    }
+
+    .header-status-box {
+      background: var(--surface-container-low);
+      border: var(--border-thick);
+      box-shadow: var(--offset-shadow-sm);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 175px;
+      text-align: left;
+    }
+
+    .status-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .status-value {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+
+    .status-pill {
+      display: inline-block;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      align-self: flex-start;
+    }
+
+    /* Search & Filter Bar */
+    .search-panel {
+      background: var(--surface-container-low);
+      border: var(--border-thick);
+      box-shadow: var(--offset-shadow-sm);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .search-field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .search-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      letter-spacing: 0.02em;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .search-input::placeholder {
+      color: var(--on-surface-variant);
+      opacity: 1;
+    }
+
+    .search-input:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      background: var(--surface-container);
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--body-size);
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      transform: translate(-1px, -1px);
+    }
+
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .btn-secondary:hover {
+      background: var(--background);
+    }
+
+    .search-meta-row {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      letter-spacing: 0.03em;
+    }
+
+    /* Main Workspace Grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.45fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .panel-card {
+      background: var(--surface-container-low);
+      border: var(--border-thick);
+      box-shadow: var(--offset-shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      background: var(--surface-container);
+      border-bottom: var(--border-thick);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .panel-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+
+    .panel-count-badge {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* SDS Sheets List */
+    .sds-list-body {
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      max-height: 760px;
+      overflow-y: auto;
+    }
+
+    .sds-row-card {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .sds-row-card:hover {
+      background: var(--surface-container);
+      box-shadow: var(--offset-shadow-sm);
+      transform: translate(-1px, -1px);
+    }
+
+    .sds-row-card.is-selected {
+      background: var(--surface-container-high);
+      box-shadow: var(--offset-shadow-sm);
+      border-left: 8px solid var(--secondary);
+    }
+
+    .sds-row-card:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .row-top-line {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Solid Black Box Badge for Chemical Name / Code with Flexible Wrapping */
+    .chemical-badge {
+      display: inline-block;
+      max-width: 100%;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: break-word;
+      border-radius: var(--rounded);
+    }
+
+    .sds-code-badge {
+      display: inline-block;
+      max-width: 100%;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--border-thin);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      line-height: 1.25;
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: break-word;
+      flex-shrink: 0;
+    }
+
+    .row-details {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .row-meta-text {
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      white-space: normal;
+      word-break: break-word;
+    }
+
+    .signal-tag {
+      display: inline-block;
+      padding: 2px var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border: var(--border-thin);
+    }
+
+    .signal-danger {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--outline);
+    }
+
+    .signal-warning {
+      background: var(--background);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+
+    .signal-caution {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+
+    /* Empty List State */
+    .empty-state {
+      border: var(--border-medium);
+      background: var(--surface-container);
+      padding: var(--space-xl) var(--space-lg);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .empty-state-title {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .empty-state-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 42ch;
+    }
+
+    /* PDF View Panel */
+    .viewer-wrapper {
+      container-type: inline-size;
+    }
+
+    .viewer-doc-bar {
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: var(--border-medium);
+      background: var(--surface-container-low);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .viewer-doc-identity {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      min-width: 0;
+      flex: 1 1 240px;
+    }
+
+    .viewer-doc-meta {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      white-space: normal;
+      word-break: break-word;
+    }
+
+    .viewer-mode-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .mode-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--border-medium);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .mode-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .mode-btn:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .pdf-stage {
+      padding: var(--space-lg);
+      background: var(--surface-container-low);
+      min-height: 580px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .pdf-frame {
+      width: 100%;
+      min-height: 620px;
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      display: block;
+    }
+    .pdf-frame[hidden] { display: none; }
+
+    /* Rendered SDS Sheet Reference Card inside PDF View */
+    .sds-sheet-paper {
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .sds-sheet-paper[hidden] { display: none; }
+
+    .sheet-banner {
+      border-bottom: var(--border-thick);
+      padding-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    .sheet-heading-block h3 {
+      margin: 0 0 var(--space-xs) 0;
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .sheet-heading-block p {
+      margin: 0;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .ghs-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .ghs-diamond-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: var(--border-thin);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .ghs-svg {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .sds-sections-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    @container (max-width: 520px) {
+      .sds-sections-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sds-section-box {
+      border: var(--border-thin);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .sds-section-box h4 {
+      margin: 0;
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--border-medium);
+      font-size: var(--body-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--on-surface);
+    }
+
+    .sds-section-box p {
+      margin: 0;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+
+    .kv-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .kv-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-xs);
+      font-size: var(--body-size);
+    }
+
+    .kv-label {
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .kv-val {
+      font-weight: 700;
+      color: var(--on-surface);
+      text-align: right;
+    }
+
+    .binder-footer {
+      border-top: var(--border-thick);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    /* Mobile Breakpoint */
+    @media (max-width: 900px) {
+      .binder-header {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+      }
+      .header-status-box {
+        width: 100%;
+        align-items: center;
+        text-align: center;
+      }
+      .status-pill {
+        align-self: center;
+      }
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hazard-outer-frame {
+        padding: var(--space-sm);
+      }
+      .binder-face {
+        padding: var(--space-md);
+      }
+      .search-panel {
+        grid-template-columns: 1fr;
+      }
+      .sds-sections-grid {
+        grid-template-columns: 1fr;
+      }
+      .pdf-frame {
+        min-height: 440px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hazard-outer-frame">
+    <div class="binder-face">
+      <div class="page-grid">
+
+        <!-- Header matching physical Safety Data Sheet binder -->
+        <header class="binder-header">
+          <div class="logo-frame" aria-label="Facility Logo">
+            <img
+              id="brand-logo"
+              src="UFM_logo_Transparent.png"
+              alt="UFM Brand Logo"
+              class="brand-logo-img"
+              onerror="handleLogoError(this)"
+            >
+            <div id="brand-logo-fallback" class="brand-logo-fallback" hidden>
+              <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true">
+                <rect x="2" y="2" width="38" height="38" fill="none" stroke="currentColor" stroke-width="3"></rect>
+                <path d="M9 11h24v5H15v4h14v5H15v6H9V11z" fill="currentColor"></path>
+              </svg>
+              <span style="font-weight:700; font-size:1.15rem; letter-spacing:0.06em;">UFM</span>
+            </div>
+          </div>
+
+          <div class="header-center">
+            <div class="sds-badge" aria-label="SDS Emblem">SDS</div>
+            <h1 class="binder-title">INDUSTRIAL HAZARD SDS BOOK</h1>
+            <p class="binder-subtitle">Safety Data Sheet Master Binder</p>
+          </div>
+
+          <div class="header-status-box" aria-live="polite">
+            <span class="status-kicker">Master Index</span>
+            <span id="header-sheet-count" class="status-value">0 Sheets</span>
+            <span class="status-pill">Read-Only Binder</span>
+          </div>
+        </header>
+
+        <!-- Search Controls -->
+        <section class="search-panel" aria-label="SDS Search Controls">
+          <div class="search-field-group">
+            <label for="sds-search-input" class="search-label">Search SDS Index</label>
+            <input
+              id="sds-search-input"
+              class="search-input"
+              type="search"
+              placeholder="Search SDS index, chemical name..."
+              autocomplete="off"
+              oninput="handleSearchInput()"
+            >
+          </div>
+          <button
+            id="reset-filter-btn"
+            type="button"
+            class="btn btn-secondary"
+            onclick="resetFilter()"
+          >
+            Reset filter
+          </button>
+          <div class="search-meta-row">
+            <span id="filter-summary">Loading SDS index…</span>
+            <span id="manifest-source-status">Checking manifest…</span>
+          </div>
+        </section>
+
+        <!-- Main Two-Column Binder Workspace -->
+        <main class="workspace-grid">
+
+          <!-- Left Column: SDS Sheets List -->
+          <section class="panel-card" aria-labelledby="sds-list-heading">
+            <div class="panel-header">
+              <h2 id="sds-list-heading" class="panel-title">SDS Sheets List</h2>
+              <span id="list-count-badge" class="panel-count-badge">0 Items</span>
+            </div>
+            <div id="sds-list-container" class="sds-list-body" role="list">
+              <!-- Dynamically populated -->
+            </div>
+          </section>
+
+          <!-- Right Column: PDF View -->
+          <section class="panel-card viewer-wrapper" aria-labelledby="pdf-view-heading">
+            <div class="panel-header">
+              <h2 id="pdf-view-heading" class="panel-title">PDF View</h2>
+              <span id="viewer-code-badge" class="panel-count-badge">No Selection</span>
+            </div>
+
+            <div class="viewer-doc-bar">
+              <div class="viewer-doc-identity">
+                <span id="viewer-chemical-badge" class="chemical-badge">Select an SDS Sheet</span>
+                <span id="viewer-doc-meta" class="viewer-doc-meta">Choose an item from the SDS Sheets List to inspect.</span>
+              </div>
+              <div class="viewer-mode-group" role="group" aria-label="Document Display Mode">
+                <button
+                  id="mode-pdf-btn"
+                  type="button"
+                  class="mode-btn is-active"
+                  onclick="setViewerMode('pdf')"
+                >
+                  PDF Document
+                </button>
+                <button
+                  id="mode-summary-btn"
+                  type="button"
+                  class="mode-btn"
+                  onclick="setViewerMode('summary')"
+                >
+                  Safety Summary
+                </button>
+              </div>
+            </div>
+
+            <div class="pdf-stage">
+              <iframe
+                id="pdf-viewer-frame"
+                class="pdf-frame"
+                title="PDF View"
+                hidden
+              ></iframe>
+
+              <article id="sds-summary-paper" class="sds-sheet-paper" aria-live="polite">
+                <div class="sheet-banner">
+                  <div class="sheet-heading-block">
+                    <h3 id="sheet-title">Safety Data Sheet Reference</h3>
+                    <p id="sheet-subtitle">GHS / OSHA Hazard Communication Standard</p>
+                  </div>
+                  <div id="sheet-ghs-row" class="ghs-row">
+                    <!-- GHS badges injected dynamically -->
+                  </div>
+                </div>
+
+                <div class="sds-sections-grid">
+                  <div class="sds-section-box">
+                    <h4>Section 1 — Identification</h4>
+                    <ul class="kv-list">
+                      <li><span class="kv-label">Product Name</span><span id="sec1-name" class="kv-val">—</span></li>
+                      <li><span class="kv-label">SDS Code</span><span id="sec1-code" class="kv-val">—</span></li>
+                      <li><span class="kv-label">Manufacturer</span><span id="sec1-mfg" class="kv-val">—</span></li>
+                      <li><span class="kv-label">Category</span><span id="sec1-cat" class="kv-val">—</span></li>
+                    </ul>
+                  </div>
+
+                  <div class="sds-section-box">
+                    <h4>Section 2 — Hazard Identification</h4>
+                    <ul class="kv-list">
+                      <li><span class="kv-label">Signal Word</span><span id="sec2-signal" class="kv-val">—</span></li>
+                      <li><span class="kv-label">Hazard Class</span><span id="sec2-hazard" class="kv-val">—</span></li>
+                    </ul>
+                    <p id="sec2-notes">—</p>
+                  </div>
+
+                  <div class="sds-section-box">
+                    <h4>Section 4 — First-Aid Measures</h4>
+                    <p id="sec4-firstaid">—</p>
+                  </div>
+
+                  <div class="sds-section-box">
+                    <h4>Section 7 &amp; 8 — Handling &amp; PPE</h4>
+                    <p id="sec7-handling">—</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+        </main>
+
+        <footer class="binder-footer">
+          <span>INDUSTRIAL HAZARD SDS BOOK • SAFETY DATA SHEET MASTER BINDER</span>
+          <span>100% READ-ONLY REFERENCE INTERFACE</span>
+        </footer>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FALLBACK_SDS_SHEETS = [
+      {
+        id: `sds-dawn-soap`,
+        chemicalName: `Dawn SOAP`,
+        sdsCode: `SDS-001`,
+        manufacturer: `Procter & Gamble Professional`,
+        category: `Detergent / Surfactant`,
+        signalWord: `WARNING`,
+        hazardClass: `Eye Irritation (Category 2A)`,
+        hazardNotes: `Causes serious eye irritation on direct contact. Slippery surface hazard if spilled.`,
+        firstAid: `Eyes: Rinse cautiously with water for several minutes; remove contact lenses if present. Skin: Wash with water if irritation develops.`,
+        handlingPpe: `Safety glasses recommended for bulk pouring. Store in tightly closed original container at ambient temperature.`,
+        pdfUrl: ``
+      },
+      {
+        id: `sds-isopropyl-70`,
+        chemicalName: `Isopropyl Alcohol 70% Industrial Solution`,
+        sdsCode: `SDS-002`,
+        manufacturer: `Industrial Chemical Supply`,
+        category: `Solvent / Disinfectant`,
+        signalWord: `DANGER`,
+        hazardClass: `Flammable Liquid (Cat. 2) · Eye Irritation (Cat. 2A)`,
+        hazardNotes: `Highly flammable liquid and vapor. Causes serious eye irritation; vapors may cause drowsiness or dizziness.`,
+        firstAid: `Inhalation: Move to fresh air. Eyes: Flush with water for 15 minutes. Ingestion: Do not induce vomiting; seek medical attention.`,
+        handlingPpe: `Keep away from heat, sparks, and open flames. Use chemical splash goggles, nitrile gloves, and local exhaust ventilation.`,
+        pdfUrl: ``
+      },
+      {
+        id: `sds-bleach-solution`,
+        chemicalName: `Sodium Hypochlorite Solution (Industrial Bleach 5.25%)`,
+        sdsCode: `SDS-003`,
+        manufacturer: `Facility Sanitation Division`,
+        category: `Oxidizer / Sanitizer`,
+        signalWord: `DANGER`,
+        hazardClass: `Skin Corrosion (Cat. 1B) · Serious Eye Damage (Cat. 1)`,
+        hazardNotes: `Causes severe skin burns and eye damage. Do NOT mix with acids or ammonia (releases toxic chlorine gas).`,
+        firstAid: `Skin/Eyes: Immediately flush with plenty of water for at least 15–20 minutes and remove contaminated clothing. Seek immediate medical care.`,
+        handlingPpe: `Chemical-resistant rubber gloves, splash goggles or face shield, and protective apron. Store away from acids in a cool, ventilated area.`,
+        pdfUrl: ``
+      },
+      {
+        id: `sds-acetone`,
+        chemicalName: `Acetone Technical Grade Degreaser`,
+        sdsCode: `SDS-004`,
+        manufacturer: `Precision Solvents Corp.`,
+        category: `Organic Solvent`,
+        signalWord: `DANGER`,
+        hazardClass: `Flammable Liquid (Cat. 2) · STOT SE 3`,
+        hazardNotes: `Highly flammable liquid and vapor. Repeated exposure may cause skin dryness or cracking.`,
+        firstAid: `Eyes: Flush immediately with water for 15 minutes. Inhalation: Move victim to fresh air and keep at rest.`,
+        handlingPpe: `Ground and bond containers during transfer. Wear safety goggles, butyl rubber gloves, and flame-resistant workwear.`,
+        pdfUrl: ``
+      },
+      {
+        id: `sds-simple-green`,
+        chemicalName: `Simple Green All-Purpose Industrial Cleaner`,
+        sdsCode: `SDS-005`,
+        manufacturer: `Sunshine Makers, Inc.`,
+        category: `Aqueous Cleaner`,
+        signalWord: `WARNING`,
+        hazardClass: `Eye Irritation (Category 2B)`,
+        hazardNotes: `Causes mild eye irritation upon direct splashing. Non-flammable aqueous formula.`,
+        firstAid: `Eyes: Rinse gently with water for several minutes. Skin: Wash thoroughly with soap and water.`,
+        handlingPpe: `Safety glasses during spraying or dilution. Store upright in a cool, dry location away from freezing.`,
+        pdfUrl: ``
+      },
+      {
+        id: `sds-wd40`,
+        chemicalName: `WD-40 Multi-Use Lubricant Aerosol`,
+        sdsCode: `SDS-006`,
+        manufacturer: `WD-40 Company`,
+        category: `Lubricant / Penetrant`,
+        signalWord: `DANGER`,
+        hazardClass: `Flammable Aerosol (Cat. 1) · Aspiration Hazard (Cat. 1)`,
+        hazardNotes: `Extremely flammable aerosol; pressurized container may burst if heated. May be fatal if swallowed and enters airways.`,
+        firstAid: `Ingestion: Do NOT induce vomiting; call poison center immediately. Inhalation: Move to fresh air.`,
+        handlingPpe: `Do not spray on an open flame or ignition source. Use nitrile gloves and adequate ventilation; store below 120°F (49°C).`,
+        pdfUrl: ``
+      }
+    ];
+
+    let allSheets = [];
+    let filteredSheets = [];
+    let selectedSheetId = null;
+    let viewerMode = 'pdf';
+    let loadedFromManifest = false;
+
+    function handleLogoError(img) {
+      if (!img) return;
+      if (img.dataset.triedAlt !== '1') {
+        img.dataset.triedAlt = '1';
+        img.src = 'logo.png';
+        return;
+      }
+      img.hidden = true;
+      const fallback = document.getElementById('brand-logo-fallback');
+      if (fallback) fallback.hidden = false;
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function deriveNameFromFilename(fileStr) {
+      const clean = String(fileStr || '').split('/').pop().split('?')[0];
+      return clean
+        .replace(/\.pdf$/i, '')
+        .replace(/[_-]+/g, ' ')
+        .trim() || `Unnamed SDS Document`;
+    }
+
+    function normalizeManifestEntry(entry, idx) {
+      if (typeof entry === 'string') {
+        const cleanName = deriveNameFromFilename(entry);
+        return {
+          id: `sds-${idx + 1}`,
+          chemicalName: cleanName,
+          sdsCode: `SDS-${String(idx + 1).padStart(3, '0')}`,
+          manufacturer: `Listed Manufacturer`,
+          category: `Safety Data Sheet`,
+          signalWord: `CAUTION`,
+          hazardClass: `See attached PDF document for full GHS classification`,
+          hazardNotes: `Review full PDF document for hazard statements, exposure limits, and protective measures.`,
+          firstAid: `Refer to Section 4 of the attached SDS PDF document for emergency first-aid procedures.`,
+          handlingPpe: `Refer to Sections 7 and 8 of the attached SDS PDF document for storage and PPE requirements.`,
+          pdfUrl: entry
+        };
+      }
+
+      const rawUrl = entry.pdfUrl || entry.url || entry.file || entry.path || entry.src || entry.href || '';
+      const rawName = entry.chemicalName || entry.chemical || entry.title || entry.name || deriveNameFromFilename(rawUrl);
+      const rawCode = entry.sdsCode || entry.code || entry.id || `SDS-${String(idx + 1).padStart(3, '0')}`;
+      const rawSignal = String(entry.signalWord || entry.signal || 'CAUTION').toUpperCase();
+
+      return {
+        id: String(entry.id || `sds-${idx + 1}`),
+        chemicalName: String(rawName),
+        sdsCode: String(rawCode),
+        manufacturer: String(entry.manufacturer || entry.vendor || entry.supplier || `Listed Manufacturer`),
+        category: String(entry.category || entry.type || entry.class || `Safety Data Sheet`),
+        signalWord: rawSignal,
+        hazardClass: String(entry.hazardClass || entry.hazard || `See PDF document for classification`),
+        hazardNotes: String(entry.hazardNotes || entry.summary || entry.description || `Open the PDF document view to inspect complete GHS hazard statements and precautions.`),
+        firstAid: String(entry.firstAid || `Consult Section 4 of the Safety Data Sheet PDF for first-aid protocols.`),
+        handlingPpe: String(entry.handlingPpe || entry.ppe || `Consult Sections 7 and 8 of the Safety Data Sheet PDF for safe handling and PPE.`),
+        pdfUrl: String(rawUrl)
+      };
+    }
+
+    function extractManifestArray(payload) {
+      if (Array.isArray(payload)) return payload;
+      if (payload && typeof payload === 'object') {
+        const candidateKeys = ['files', 'documents', 'sheets', 'items', 'pdfs', 'entries', 'sds'];
+        for (let i = 0; i < candidateKeys.length; i++) {
+          if (Array.isArray(payload[candidateKeys[i]])) {
+            return payload[candidateKeys[i]];
+          }
+        }
+      }
+      return [];
+    }
+
+    function getSignalBadgeClass(signalWord) {
+      const upper = String(signalWord || '').toUpperCase();
+      if (upper.indexOf('DANGER') !== -1) return 'signal-tag signal-danger';
+      if (upper.indexOf('WARN') !== -1) return 'signal-tag signal-warning';
+      return 'signal-tag signal-caution';
+    }
+
+    function buildGhsDiamonds(sheet) {
+      const upper = `${sheet.signalWord} ${sheet.hazardClass} ${sheet.hazardNotes}`.toUpperCase();
+      const icons = [];
+
+      if (upper.indexOf('FLAMMABLE') !== -1 || upper.indexOf('AEROSOL') !== -1) {
+        icons.push({
+          label: `Flame`,
+          path: `<path d="M12 5c1 2.5 3 4 3 6.5a3 3 0 1 1-6 0c0-1.4.6-2.5 1.3-3.5C10.8 9.2 11.5 9.6 12 10c-.2-1.8.2-3.6 0-5z" fill="currentColor"/>`
+        });
+      }
+      if (upper.indexOf('CORROS') !== -1 || upper.indexOf('BURN') !== -1 || upper.indexOf('DAMAGE') !== -1) {
+        icons.push({
+          label: `Corrosion`,
+          path: `<path d="M7 13h10v2H7v-2zm2-4l2 3H8l1-3zm6 0l2 3h-3l1-3z" fill="currentColor"/>`
+        });
+      }
+      if (upper.indexOf('ASPIRATION') !== -1 || upper.indexOf('STOT') !== -1) {
+        icons.push({
+          label: `Health Hazard`,
+          path: `<circle cx="12" cy="8" r="1.5" fill="currentColor"/><path d="M12 10.5l1.8 2.5-1.8 3.5-1.8-3.5L12 10.5z" fill="currentColor"/>`
+        });
+      }
+      if (icons.length === 0 || upper.indexOf('IRRIT') !== -1) {
+        icons.push({
+          label: `Exclamation`,
+          path: `<path d="M11.1 7.5h1.8v5.5h-1.8V7.5zm0 7h1.8v2h-1.8v-2z" fill="currentColor"/>`
+        });
+      }
+
+      return icons.map(function (ic) {
+        return `<span class="ghs-diamond-badge">
+          <svg class="ghs-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <polygon points="12,2 22,12 12,22 2,12" fill="none" stroke="currentColor" stroke-width="2"></polygon>
+            ${ic.path}
+          </svg>
+          <span>${escapeHtml(ic.label)}</span>
+        </span>`;
+      }).join('');
+    }
+
+    function renderSdsList() {
+      const container = document.getElementById('sds-list-container');
+      const countBadge = document.getElementById('list-count-badge');
+      const headerCount = document.getElementById('header-sheet-count');
+      const filterSummary = document.getElementById('filter-summary');
+      const searchInput = document.getElementById('sds-search-input');
+
+      if (!container) return;
+
+      if (countBadge) {
+        countBadge.textContent = `${filteredSheets.length} ${filteredSheets.length === 1 ? 'Item' : 'Items'}`;
+      }
+      if (headerCount) {
+        headerCount.textContent = `${allSheets.length} ${allSheets.length === 1 ? 'Sheet' : 'Sheets'}`;
+      }
+      if (filterSummary) {
+        const query = searchInput ? searchInput.value.trim() : '';
+        if (query) {
+          filterSummary.textContent = `Showing ${filteredSheets.length} of ${allSheets.length} sheets matching "${query}"`;
+        } else {
+          filterSummary.textContent = `Showing all ${allSheets.length} indexed SDS sheets`;
+        }
+      }
+
+      if (filteredSheets.length === 0) {
+        container.innerHTML = `<div class="empty-state">
+          <p class="empty-state-title">No matching SDS sheets found</p>
+          <p class="empty-state-desc">No documents match your current search term. Clear the search filter to display the full binder index.</p>
+          <button type="button" class="btn" onclick="resetFilter()">Reset filter</button>
+        </div>`;
+        return;
+      }
+
+      const cardsHtml = filteredSheets.map(function (sheet) {
+        const isSelected = sheet.id === selectedSheetId;
+        const signalClass = getSignalBadgeClass(sheet.signalWord);
+        return `<button
+          type="button"
+          class="sds-row-card${isSelected ? ' is-selected' : ''}"
+          role="listitem"
+          aria-pressed="${isSelected ? 'true' : 'false'}"
+          onclick="selectSheet('${escapeHtml(sheet.id)}')"
+        >
+          <div class="row-top-line">
+            <span class="chemical-badge">${escapeHtml(sheet.chemicalName)}</span>
+            <span class="sds-code-badge">${escapeHtml(sheet.sdsCode)}</span>
+          </div>
+          <div class="row-details">
+            <span class="row-meta-text">${escapeHtml(sheet.category)} • ${escapeHtml(sheet.manufacturer)}</span>
+            <span class="${signalClass}">${escapeHtml(sheet.signalWord)}</span>
+          </div>
+        </button>`;
+      }).join('');
+
+      container.innerHTML = cardsHtml;
+    }
+
+    function renderViewer() {
+      const sheet = allSheets.find(function (item) {
+        return item.id === selectedSheetId;
+      }) || null;
+
+      const codeBadge = document.getElementById('viewer-code-badge');
+      const chemBadge = document.getElementById('viewer-chemical-badge');
+      const docMeta = document.getElementById('viewer-doc-meta');
+      const iframe = document.getElementById('pdf-viewer-frame');
+      const summaryPaper = document.getElementById('sds-summary-paper');
+      const modePdfBtn = document.getElementById('mode-pdf-btn');
+      const modeSummaryBtn = document.getElementById('mode-summary-btn');
+
+      if (!sheet) {
+        if (codeBadge) codeBadge.textContent = `No Selection`;
+        if (chemBadge) chemBadge.textContent = `Select an SDS Sheet`;
+        if (docMeta) docMeta.textContent = `Choose an item from the SDS Sheets List to inspect.`;
+        if (iframe) {
+          iframe.hidden = true;
+          iframe.removeAttribute('src');
+        }
+        if (summaryPaper) summaryPaper.hidden = false;
+        return;
+      }
+
+      if (codeBadge) codeBadge.textContent = sheet.sdsCode;
+      if (chemBadge) chemBadge.textContent = sheet.chemicalName;
+      if (docMeta) docMeta.textContent = `${sheet.manufacturer} • ${sheet.category} • Signal: ${sheet.signalWord}`;
+
+      const hasPdfUrl = Boolean(sheet.pdfUrl && sheet.pdfUrl.trim().length > 0);
+      const showIframe = viewerMode === 'pdf' && hasPdfUrl;
+
+      if (modePdfBtn) {
+        modePdfBtn.classList.toggle('is-active', viewerMode === 'pdf');
+      }
+      if (modeSummaryBtn) {
+        modeSummaryBtn.classList.toggle('is-active', viewerMode === 'summary');
+      }
+
+      if (iframe && summaryPaper) {
+        if (showIframe) {
+          const targetUrl = sheet.pdfUrl.indexOf('#') === -1
+            ? `${sheet.pdfUrl}#toolbar=1&view=FitH`
+            : sheet.pdfUrl;
+          if (iframe.getAttribute('src') !== targetUrl) {
+            iframe.setAttribute('src', targetUrl);
+          }
+          iframe.hidden = false;
+          summaryPaper.hidden = true;
+        } else {
+          iframe.hidden = true;
+          iframe.removeAttribute('src');
+          summaryPaper.hidden = false;
+        }
+      }
+
+      const sheetTitle = document.getElementById('sheet-title');
+      const sheetSubtitle = document.getElementById('sheet-subtitle');
+      const ghsRow = document.getElementById('sheet-ghs-row');
+      const sec1Name = document.getElementById('sec1-name');
+      const sec1Code = document.getElementById('sec1-code');
+      const sec1Mfg = document.getElementById('sec1-mfg');
+      const sec1Cat = document.getElementById('sec1-cat');
+      const sec2Signal = document.getElementById('sec2-signal');
+      const sec2Hazard = document.getElementById('sec2-hazard');
+      const sec2Notes = document.getElementById('sec2-notes');
+      const sec4FirstAid = document.getElementById('sec4-firstaid');
+      const sec7Handling = document.getElementById('sec7-handling');
+
+      if (sheetTitle) sheetTitle.textContent = sheet.chemicalName;
+      if (sheetSubtitle) {
+        sheetSubtitle.textContent = hasPdfUrl
+          ? `${sheet.sdsCode} — Summary Sheet`
+          : `${sheet.sdsCode} — Safety Data Sheet Reference`;
+      }
+      if (ghsRow) ghsRow.innerHTML = buildGhsDiamonds(sheet);
+      if (sec1Name) sec1Name.textContent = sheet.chemicalName;
+      if (sec1Code) sec1Code.textContent = sheet.sdsCode;
+      if (sec1Mfg) sec1Mfg.textContent = sheet.manufacturer;
+      if (sec1Cat) sec1Cat.textContent = sheet.category;
+      if (sec2Signal) sec2Signal.textContent = sheet.signalWord;
+      if (sec2Hazard) sec2Hazard.textContent = sheet.hazardClass;
+      if (sec2Notes) sec2Notes.textContent = sheet.hazardNotes;
+      if (sec4FirstAid) sec4FirstAid.textContent = sheet.firstAid;
+      if (sec7Handling) sec7Handling.textContent = sheet.handlingPpe;
+    }
+
+    function applyFilter() {
+      const searchInput = document.getElementById('sds-search-input');
+      const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+
+      if (!query) {
+        filteredSheets = allSheets.slice();
+      } else {
+        filteredSheets = allSheets.filter(function (sheet) {
+          const haystack = [
+            sheet.chemicalName,
+            sheet.sdsCode,
+            sheet.manufacturer,
+            sheet.category,
+            sheet.signalWord,
+            sheet.hazardClass
+          ].join(' ').toLowerCase();
+          return haystack.indexOf(query) !== -1;
+        });
+      }
+
+      if (filteredSheets.length > 0) {
+        const stillVisible = filteredSheets.some(function (s) {
+          return s.id === selectedSheetId;
+        });
+        if (!stillVisible) {
+          selectedSheetId = filteredSheets[0].id;
+        }
+      }
+
+      renderSdsList();
+      renderViewer();
+    }
+
+    function handleSearchInput() {
+      applyFilter();
+    }
+
+    function resetFilter() {
+      const searchInput = document.getElementById('sds-search-input');
+      if (searchInput) {
+        searchInput.value = '';
+        searchInput.focus();
+      }
+      applyFilter();
+    }
+
+    function selectSheet(id) {
+      selectedSheetId = id;
+      renderSdsList();
+      renderViewer();
+    }
+
+    function setViewerMode(mode) {
+      viewerMode = mode === 'summary' ? 'summary' : 'pdf';
+      renderViewer();
+    }
+
+    async function loadSdsManifest() {
+      const manifestStatus = document.getElementById('manifest-source-status');
+      try {
+        const response = await fetch('pdf-manifest.json', { cache: 'no-store' });
+        if (!response.ok) {
+          throw new Error(`Manifest status ${response.status}`);
+        }
+        const data = await response.json();
+        const rawList = extractManifestArray(data);
+        if (rawList.length > 0) {
+          allSheets = rawList.map(normalizeManifestEntry);
+          loadedFromManifest = true;
+          if (manifestStatus) {
+            manifestStatus.textContent = `Loaded from pdf-manifest.json`;
+          }
+        } else {
+          allSheets = FALLBACK_SDS_SHEETS.slice();
+          loadedFromManifest = false;
+          if (manifestStatus) {
+            manifestStatus.textContent = `Manifest empty — sample index active`;
+          }
+        }
+      } catch (_err) {
+        allSheets = FALLBACK_SDS_SHEETS.slice();
+        loadedFromManifest = false;
+        if (manifestStatus) {
+          manifestStatus.textContent = `Preview index active (awaiting pdf-manifest.json)`;
+        }
+      }
+
+      selectedSheetId = allSheets.length > 0 ? allSheets[0].id : null;
+      applyFilter();
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      loadSdsManifest();
+    });
+  </script>
+</body>
+</html>
