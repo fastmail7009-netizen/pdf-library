@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="bauhaus">
+  <title>INDUSTRIAL HAZARD SDS BOOK — Safety Data Sheet Master Binder</title>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Binder & OSHA Safety Surfaces */
+      --background: #ffd100;
+      --binder-stripe-red: #c8102e;
+      --binder-stripe-yellow: #ffd100;
+      --surface-container-low: #ffffff;
+      --surface-container: #fff8d6;
+      --surface-container-high: #f4e6a1;
+
+      /* Ink */
+      --on-surface: #111111;
+      --on-surface-variant: #3a3a3a;
+
+      /* Lines & Shadows */
+      --outline: #111111;
+      --outline-variant: #c8bc7e;
+
+      /* Accents */
+      --primary: #111111;
+      --on-primary: #ffffff;
+      --primary-container: #ffd100;
+      --on-primary-container: #111111;
+      --secondary: #c8102e;
+      --on-secondary: #ffffff;
+      --tertiary: #0b4f9c;
+      --on-tertiary: #ffffff;
+      --error: #b00020;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #136f3a;
+      --on-positive: #ffffff;
+      --warning: #8c4d00;
+      --warning-bg: #fff1cc;
+      --danger-bg: #fde8eb;
+      --focus: #0b4f9c;
+
+      /* Data Series */
+      --data-1: #c8102e;
+      --data-2: #0b4f9c;
+      --data-3: #111111;
+      --data-4: #8c4d00;
+      --data-context: #9a8f5e;
+
+      /* Typography — Times New Roman throughout */
+      --font-headline: 'Times New Roman', Times, serif;
+      --font-body: 'Times New Roman', Times, serif;
+      --font-label: 'Times New Roman', Times, serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.5rem;
+
+      /* Effects */
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --border-hairline: 1px solid var(--outline-variant);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+      --stripe-pattern: repeating-linear-gradient(
+        -45deg,
+        var(--binder-stripe-red) 0px,
+        var(--binder-stripe-red) 18px,
+        var(--binder-stripe-yellow) 18px,
+        var(--binder-stripe-yellow) 36px
+      );
+
+      /* Type Scale (Dashboard / Explorer) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.05rem + 0.65vw, 1.625rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.78rem;
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Outer Physical Binder Hazard Frame */
+    .binder-outer-frame {
+      min-height: 100vh;
+      padding: clamp(0.75rem, 2vw, 1.65rem);
+      background-image: var(--stripe-pattern);
+    }
+
+    .binder-shell {
+      max-width: 1320px;
+      margin: 0 auto;
+      background-color: var(--background);
+      border: var(--border-thick);
+      box-shadow: var(--offset-shadow);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 100%;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Header & Physical Binder Cover */
+    .binder-header {
+      background-color: var(--background);
+      border-bottom: var(--rule-heavy);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .logo-frame {
+      width: 136px;
+      min-height: 92px;
+      background-color: var(--surface-container-low);
+      border: var(--border-thick);
+      box-shadow: var(--offset-shadow-sm);
+      padding: var(--space-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .logo-frame img {
+      max-width: 100%;
+      max-height: 76px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: var(--space-xs);
+      width: 100%;
+    }
+
+    .logo-fallback.is-visible {
+      display: flex;
+    }
+
+    .logo-fallback-mark {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+      line-height: 1;
+    }
+
+    .logo-fallback-sub {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      line-height: 1.1;
+    }
+
+    /* Central Header Title & Red SDS Rectangular Badge */
+    .binder-title-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-sm);
+    }
+
+    .sds-badge-frame {
+      display: inline-block;
+      background-color: var(--surface-container-low);
+      border: var(--border-thick);
+      padding: var(--space-xs);
+      box-shadow: var(--offset-shadow-sm);
+    }
+
+    .sds-badge {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      padding: var(--space-xs) var(--space-xl);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.35rem);
+      letter-spacing: 0.14em;
+      line-height: 1.05;
+      text-transform: uppercase;
+      border: 2px solid var(--secondary);
+    }
+
+    .binder-main-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--on-surface);
+    }
+
+    .binder-subtitle {
+      margin: 0;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      border-top: var(--border-medium);
+      padding-top: var(--space-xs);
+      letter-spacing: 0.03em;
+    }
+
+    /* Binder Count Summary Strip */
+    .binder-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(84px, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .binder-metric-tile {
+      background-color: var(--surface-container-low);
+      border: var(--border-medium);
+      box-shadow: var(--offset-shadow-sm);
+      padding: var(--space-sm) var(--space-md);
+      text-align: center;
+    }
+
+    .binder-metric-label {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .binder-metric-value {
+      display: block;
+      font-size: var(--headline-size);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+
+    /* Search & Filter Toolbar */
+    .search-panel {
+      background-color: var(--surface-container-low);
+      border: var(--border-thick);
+      box-shadow: var(--offset-shadow);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .search-controls-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(190px, 240px) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+
+    .search-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: var(--space-sm);
+      width: 18px;
+      height: 18px;
+      color: var(--on-surface-variant);
+      pointer-events: none;
+    }
+
+    .sds-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 2.25rem;
+      background-color: var(--surface-container);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-weight: 400;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .sds-input:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .sds-input:focus-visible {
+      background-color: var(--surface-container-low);
+      box-shadow: 0 0 0 2px var(--focus);
+    }
+
+    .sds-select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) 2.25rem var(--space-sm) var(--space-sm);
+      background-color: var(--surface-container);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sds-select:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .btn-industrial {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      white-space: nowrap;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-industrial:hover {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-industrial:active {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+
+    .btn-industrial--secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .btn-industrial--active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Main Workspace Grid: SDS Sheets List + Summary & Full SDS Sheet */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(300px, 42%) minmax(0, 58%);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .binder-panel {
+      background-color: var(--surface-container-low);
+      border: var(--border-thick);
+      box-shadow: var(--offset-shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-header {
+      background-color: var(--surface-container);
+      border-bottom: var(--border-thick);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .panel-header-accent {
+      border-top: 6px solid var(--secondary);
+    }
+
+    .panel-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+
+    .panel-count-pill {
+      display: inline-block;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* SDS Sheets List Container */
+    .sds-list-container {
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      max-height: 760px;
+      overflow-y: auto;
+    }
+
+    /* Structured Row Cards with Wrapping Solid Black Box Badge */
+    .sds-row-card {
+      width: 100%;
+      text-align: left;
+      background-color: var(--surface-container-low);
+      border: var(--border-medium);
+      border-left: 6px solid var(--outline);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: minmax(96px, auto) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .sds-row-card:hover {
+      background-color: var(--surface-container);
+      transform: translate(-1px, -1px);
+      box-shadow: var(--offset-shadow-sm);
+    }
+
+    .sds-row-card.is-selected {
+      background-color: var(--primary-container);
+      border-left: 8px solid var(--secondary);
+      box-shadow: var(--offset-shadow-sm);
+    }
+
+    /* Solid Black Box Badge — Flexible Padding & Word Wrap */
+    .sds-code-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      line-height: 1.25;
+      letter-spacing: 0.03em;
+      border-radius: var(--rounded);
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      max-width: 100%;
+      min-width: 88px;
+    }
+
+    .sds-code-badge--lg {
+      font-size: 1rem;
+      padding: var(--space-sm) var(--space-md);
+      min-width: 104px;
+    }
+
+    .sds-row-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 0;
+    }
+
+    .sds-row-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      line-height: 1.25;
+      overflow-wrap: break-word;
+    }
+
+    .sds-row-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .sds-row-category {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .signal-tag {
+      display: inline-block;
+      padding: 0.1rem var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border: 1px solid var(--outline);
+    }
+
+    .signal-tag--danger {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+    }
+
+    .signal-tag--warning {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .signal-tag--caution {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    /* Empty Search State */
+    .empty-state {
+      padding: var(--space-xl) var(--space-lg);
+      text-align: center;
+      border: var(--border-medium);
+      background-color: var(--surface-container);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .empty-state-title {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 700;
+    }
+
+    .empty-state-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 42ch;
+    }
+
+    /* Right Panel: Summary & Full SDS Sheet */
+    .viewer-body {
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .viewer-doc-header {
+      border-bottom: var(--border-thick);
+      padding-bottom: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .viewer-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    .viewer-doc-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
+      line-height: 1.15;
+      color: var(--on-surface);
+      flex: 1 1 240px;
+    }
+
+    .viewer-doc-subtitle {
+      margin: 0;
+      font-size: var(--body-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: var(--space-sm);
+      background-color: var(--surface-container);
+      border: var(--border-medium);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .meta-cell-label {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+
+    .meta-cell-val {
+      display: block;
+      font-weight: 700;
+      color: var(--on-surface);
+      overflow-wrap: anywhere;
+    }
+
+    /* View Mode Controls inside Viewer */
+    .viewer-mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--border-medium);
+      padding-bottom: var(--space-sm);
+    }
+
+    .viewer-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    /* Quick Hazard & PPE Grid */
+    .safety-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-md);
+    }
+
+    .safety-box {
+      background-color: var(--surface-container-low);
+      border: var(--border-medium);
+      border-top: 4px solid var(--outline);
+      padding: var(--space-md);
+    }
+
+    .safety-box--hazard {
+      border-top-color: var(--secondary);
+      background-color: var(--danger-bg);
+    }
+
+    .safety-box--ppe {
+      border-top-color: var(--tertiary);
+    }
+
+    .safety-box--firstaid {
+      border-top-color: var(--positive);
+    }
+
+    .safety-box--storage {
+      border-top-color: var(--warning);
+      background-color: var(--warning-bg);
+    }
+
+    .safety-box-heading {
+      margin: 0 0 var(--space-xs) 0;
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+
+    .safety-box-text {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+
+    /* Full 16-Section OSHA HazCom Sheet Table */
+    .osha-sheet {
+      border: var(--border-medium);
+      background-color: var(--surface-container-low);
+    }
+
+    .osha-sheet-banner {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .osha-section-row {
+      display: grid;
+      grid-template-columns: minmax(170px, 34%) minmax(0, 1fr);
+      border-top: var(--border-hairline);
+    }
+
+    .osha-section-row:first-of-type {
+      border-top: none;
+    }
+
+    .osha-section-title {
+      background-color: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-right: var(--border-hairline);
+      color: var(--on-surface);
+    }
+
+    .osha-section-content {
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+
+    /* PDF Document Frame */
+    .pdf-frame-wrap {
+      border: var(--border-thick);
+      background-color: var(--surface-container);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pdf-frame-toolbar {
+      background-color: var(--surface-container-high);
+      border-bottom: var(--border-medium);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .pdf-iframe {
+      width: 100%;
+      min-height: 540px;
+      height: 62vh;
+      border: 0;
+      background-color: var(--surface-container-low);
+      display: block;
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    /* Footer */
+    .binder-footer {
+      background-color: var(--surface-container);
+      border-top: var(--border-thick);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .binder-header {
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center;
+      }
+
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .sds-list-container {
+        max-height: 440px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+
+      .search-controls-row {
+        grid-template-columns: 1fr;
+      }
+
+      .sds-row-card {
+        grid-template-columns: 1fr;
+        gap: var(--space-sm);
+      }
+
+      .sds-code-badge {
+        justify-self: start;
+      }
+
+      .osha-section-row {
+        grid-template-columns: 1fr;
+      }
+
+      .osha-section-title {
+        border-right: none;
+        border-bottom: var(--border-hairline);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="binder-outer-frame">
+    <div class="binder-shell">
+      <header class="binder-header">
+        <!-- Dedicated Logo Frame -->
+        <div class="logo-frame" aria-label="Organization Logo Frame">
+          <img
+            id="binder-logo-img"
+            src="UFM_logo_Transparent.png"
+            alt="UFM Industrial Safety Logo"
+          >
+          <div id="binder-logo-fallback" class="logo-fallback" aria-hidden="true">
+            <svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M21 3L37 9V20C37 29.8 30.2 37.6 21 40C11.8 37.6 5 29.8 5 20V9L21 3Z" fill="#ffd100" stroke="#111111" stroke-width="2.5"/>
+              <path d="M21 9V34M12 20H30" stroke="#c8102e" stroke-width="3.5"/>
+            </svg>
+            <span class="logo-fallback-mark">UFM</span>
+            <span class="logo-fallback-sub">Safety Division</span>
+          </div>
+        </div>
+
+        <!-- Central Red Rectangular SDS Badge & Title -->
+        <div class="binder-title-center">
+          <div class="sds-badge-frame">
+            <div class="sds-badge">SDS</div>
+          </div>
+          <h1 class="binder-main-title">INDUSTRIAL HAZARD SDS BOOK</h1>
+          <p class="binder-subtitle">Safety Data Sheet Master Binder</p>
+        </div>
+
+        <!-- Binder Inventory Counters -->
+        <div class="binder-metrics" aria-label="Binder Index Counts">
+          <div class="binder-metric-tile">
+            <span class="binder-metric-label">Total Sheets</span>
+            <span id="metric-total" class="binder-metric-value">0</span>
+          </div>
+          <div class="binder-metric-tile">
+            <span class="binder-metric-label">Matching</span>
+            <span id="metric-matching" class="binder-metric-value">0</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-grid">
+        <!-- Top Search Bar & Filter Controls (100% Read-Only) -->
+        <section class="search-panel" aria-label="Search SDS Index">
+          <div class="search-controls-row">
+            <div class="field-group">
+              <label for="sds-search-input" class="field-label">Search SDS Index</label>
+              <div class="search-input-wrap">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                  id="sds-search-input"
+                  class="sds-input"
+                  type="search"
+                  placeholder="Search SDS index, chemical name..."
+                  oninput="handleSearchInput()"
+                  autocomplete="off"
+                >
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="sds-category-select" class="field-label">Category Filter</label>
+              <select id="sds-category-select" class="sds-select" onchange="handleCategoryChange()">
+                <option value="ALL">All Categories</option>
+              </select>
+            </div>
+
+            <button
+              id="reset-filter-btn"
+              type="button"
+              class="btn-industrial"
+              onclick="resetSdsFilters()"
+            >
+              Reset filter
+            </button>
+          </div>
+        </section>
+
+        <!-- Master Binder Two-Column Workspace -->
+        <div class="workspace-grid">
+          <!-- Left Column: SDS Sheets List -->
+          <section class="binder-panel" aria-labelledby="sds-list-heading">
+            <div class="panel-header panel-header-accent">
+              <h2 id="sds-list-heading" class="panel-title">SDS Sheets List</h2>
+              <span id="list-count-badge" class="panel-count-pill">0 Sheets</span>
+            </div>
+            <div id="sds-list-container" class="sds-list-container" role="list"></div>
+          </section>
+
+          <!-- Right Column: Summary & Full SDS Sheet -->
+          <section class="binder-panel" aria-labelledby="sds-viewer-heading">
+            <div class="panel-header panel-header-accent">
+              <h2 id="sds-viewer-heading" class="panel-title">Summary &amp; Full SDS Sheet</h2>
+              <span id="viewer-selected-badge" class="panel-count-pill">Read-Only</span>
+            </div>
+
+            <div id="viewer-body" class="viewer-body">
+              <div class="viewer-doc-header">
+                <div class="viewer-title-row">
+                  <span id="viewer-code-badge" class="sds-code-badge sds-code-badge--lg">---</span>
+                  <div>
+                    <h3 id="viewer-doc-title" class="viewer-doc-title">Select an SDS Sheet</h3>
+                    <p id="viewer-doc-subtitle" class="viewer-doc-subtitle">Category</p>
+                  </div>
+                </div>
+
+                <div class="meta-strip">
+                  <div>
+                    <span class="meta-cell-label">Signal Word</span>
+                    <span id="viewer-signal" class="meta-cell-val">—</span>
+                  </div>
+                  <div>
+                    <span class="meta-cell-label">CAS Number</span>
+                    <span id="viewer-cas" class="meta-cell-val">—</span>
+                  </div>
+                  <div>
+                    <span class="meta-cell-label">Manufacturer</span>
+                    <span id="viewer-manufacturer" class="meta-cell-val">—</span>
+                  </div>
+                  <div>
+                    <span class="meta-cell-label">Revision Date</span>
+                    <span id="viewer-revision" class="meta-cell-val">—</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="viewer-mode-bar">
+                <div class="viewer-tabs" role="tablist" aria-label="Document Display Mode">
+                  <button
+                    id="tab-summary-btn"
+                    type="button"
+                    role="tab"
+                    aria-selected="true"
+                    class="btn-industrial btn-industrial--active"
+                    onclick="setViewerMode('summary')"
+                  >
+                    Summary Sheet
+                  </button>
+                  <button
+                    id="tab-pdf-btn"
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    class="btn-industrial btn-industrial--secondary"
+                    onclick="setViewerMode('pdf')"
+                  >
+                    Full SDS Document
+                  </button>
+                </div>
+                <span id="viewer-file-label" class="field-label">OSHA HazCom 16-Section Record</span>
+              </div>
+
+              <!-- Structured Summary & 16-Section OSHA HazCom View -->
+              <div id="summary-view-pane">
+                <div class="safety-grid">
+                  <div class="safety-box safety-box--hazard">
+                    <h4 class="safety-box-heading">Hazard Identification</h4>
+                    <p id="summary-hazard" class="safety-box-text">—</p>
+                  </div>
+                  <div class="safety-box safety-box--ppe">
+                    <h4 class="safety-box-heading">Required PPE &amp; Controls</h4>
+                    <p id="summary-ppe" class="safety-box-text">—</p>
+                  </div>
+                  <div class="safety-box safety-box--firstaid">
+                    <h4 class="safety-box-heading">First-Aid Measures</h4>
+                    <p id="summary-firstaid" class="safety-box-text">—</p>
+                  </div>
+                  <div class="safety-box safety-box--storage">
+                    <h4 class="safety-box-heading">Handling, Storage &amp; Spill</h4>
+                    <p id="summary-storage" class="safety-box-text">—</p>
+                  </div>
+                </div>
+
+                <div class="osha-sheet" style="margin-top: var(--space-lg);">
+                  <div class="osha-sheet-banner">
+                    <span>OSHA HazCom 2012 (29 CFR 1910.1200) — Full 16-Section Reference</span>
+                    <span id="osha-banner-code">SDS</span>
+                  </div>
+                  <div id="osha-sections-list"></div>
+                </div>
+              </div>
+
+              <!-- Full PDF Sheet Frame View -->
+              <div id="pdf-view-pane" class="pdf-frame-wrap is-hidden">
+                <div class="pdf-frame-toolbar">
+                  <span id="pdf-filename-display">Full SDS Sheet</span>
+                  <span id="pdf-status-note">Read-Only Preview</span>
+                </div>
+                <iframe
+                  id="sds-pdf-iframe"
+                  class="pdf-iframe"
+                  title="Full SDS Sheet Document"
+                ></iframe>
+                <div id="pdf-unavailable-notice" class="empty-state is-hidden">
+                  <p class="empty-state-title">PDF Document File Not Linked for This Entry</p>
+                  <p class="empty-state-desc">
+                    No external PDF path is attached to this entry in the current manifest. Switch to Summary Sheet to review the complete 16-section OSHA HazCom safety profile.
+                  </p>
+                  <button type="button" class="btn-industrial" onclick="setViewerMode('summary')">
+                    Open Summary Sheet
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="binder-footer">
+        <span>INDUSTRIAL HAZARD SDS BOOK — Safety Data Sheet Master Binder</span>
+        <span>OSHA 29 CFR 1910.1200 Hazard Communication Index • Read-Only Reference</span>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const logoImg = document.getElementById('binder-logo-img');
+      const logoFallback = document.getElementById('binder-logo-fallback');
+      if (logoImg) {
+        let triedSecondary = false;
+        logoImg.addEventListener('error', function () {
+          if (!triedSecondary) {
+            triedSecondary = true;
+            logoImg.src = 'logo.png';
+          } else {
+            logoImg.style.display = 'none';
+            if (logoFallback) logoFallback.classList.add('is-visible');
+          }
+        });
+      }
+    })();
+
+    const DEFAULT_SDS_RECORDS = [
+      {
+        code: `Dawn SOAP`,
+        title: `Dawn Professional Manual Pot & Pan Detergent (Concentrate)`,
+        category: `Cleaning & Janitorial`,
+        signalWord: `WARNING`,
+        cas: `Mixture (Sodium Lauryl Sulfate / C10-16 Alcohol Ethoxylate)`,
+        manufacturer: `Procter & Gamble Professional`,
+        revisionDate: `2025-04-12`,
+        pdfUrl: ``,
+        hazardSummary: `Causes serious eye irritation (Category 2A). Avoid contact with eyes. Slipping hazard if spilled on hard floors.`,
+        ppeSummary: `Safety glasses or splash goggles when pouring concentrate; chemical-resistant nitrile or rubber gloves for prolonged immersion.`,
+        firstAidSummary: `Eyes: Rinse cautiously with water for 15 minutes; remove contact lenses if present. Skin: Wash with water. Ingestion: Rinse mouth; drink 1–2 glasses of water; do not induce vomiting.`,
+        storageSummary: `Store in original tightly closed container in a cool, dry area away from strong oxidizers. Dike large spills and absorb with inert material.`,
+        sections: [
+          { num: `1`, name: `Identification`, detail: `Dawn Professional Manual Pot & Pan Detergent; commercial manual dishwashing and degreasing surfactant concentrate.` },
+          { num: `2`, name: `Hazard(s) Identification`, detail: `Eye Damage/Irritation Category 2A. Signal Word: WARNING. Causes serious eye irritation.` },
+          { num: `3`, name: `Composition / Ingredients`, detail: `Sodium lauryl sulfate (10–15%), Sodium laureth sulfate (5–10%), Lauramine oxide (1–5%), Ethanol (1–5%).` },
+          { num: `4`, name: `First-Aid Measures`, detail: `Flush eyes immediately with lukewarm water for 15 minutes. Seek medical attention if irritation persists.` },
+          { num: `5`, name: `Fire-Fighting Measures`, detail: `Non-flammable aqueous solution. Use water spray, alcohol-resistant foam, or dry chemical for surrounding fire.` },
+          { num: `6`, name: `Accidental Release Measures`, detail: `Flush small spills to sanitary sewer with copious water. Contain large spills; avoid slippery walkways.` },
+          { num: `7`, name: `Handling & Storage`, detail: `Keep containers closed when not in use. Store between 4°C and 38°C.` },
+          { num: `8`, name: `Exposure Controls / PPE`, detail: `Eye/face protection: safety glasses with side shields. Skin: waterproof utility gloves during extended use.` },
+          { num: `9`, name: `Physical & Chemical Properties`, detail: `Blue viscous liquid; mild surfactant odor; pH (10% aqueous): 8.7–9.3; Specific Gravity: 1.03.` },
+          { num: `10`, name: `Stability & Reactivity`, detail: `Stable under normal conditions. Incompatible with strong oxidizing agents and strong acids.` },
+          { num: `11`, name: `Toxicological Information`, detail: `Acute eye irritation expected upon direct contact. Not classified as a carcinogen.` },
+          { num: `12`, name: `Ecological Information`, detail: `Readily biodegradable surfactants; avoid undiluted discharge to natural storm drains.` },
+          { num: `13`, name: `Disposal Considerations`, detail: `Dispose of contents and container in accordance with local, regional, and federal regulations.` },
+          { num: `14`, name: `Transport Information`, detail: `Not regulated as dangerous goods by DOT, IMDG, or IATA.` },
+          { num: `15`, name: `Regulatory Information`, detail: `TSCA listed; OSHA Hazard Communication Standard compliant.` },
+          { num: `16`, name: `Other Information`, detail: `Prepared per GHS Rev. 7. NFPA Health: 1, Flammability: 0, Instability: 0.` }
+        ]
+      },
+      {
+        code: `NaClO-12`,
+        title: `Sodium Hypochlorite 12.5% Industrial Bleach Solution`,
+        category: `Oxidizers & Sanitizers`,
+        signalWord: `DANGER`,
+        cas: `7681-52-9`,
+        manufacturer: `Olin Chlor Alkali Products`,
+        revisionDate: `2025-09-18`,
+        pdfUrl: ``,
+        hazardSummary: `Causes severe skin burns and eye damage (Category 1B). May be corrosive to metals. Releases toxic chlorine gas if mixed with acids or ammonia.`,
+        ppeSummary: `Chemical splash goggles plus full face shield, butyl or neoprene gloves, chemical apron, and respiratory protection if ventilation is inadequate.`,
+        firstAidSummary: `Eyes/Skin: Immediate continuous water flush for 20–30 minutes while removing contaminated clothing. Inhalation: Move to fresh air immediately; seek emergency care.`,
+        storageSummary: `Store in vented HDPE or fiberglass tanks below 25°C away from sunlight, acids, ammonia, and organic materials.`,
+        sections: [
+          { num: `1`, name: `Identification`, detail: `Sodium Hypochlorite Solution (12.5% available chlorine); industrial disinfectant, water treatment, and bleaching agent.` },
+          { num: `2`, name: `Hazard(s) Identification`, detail: `Skin Corrosion 1B, Serious Eye Damage 1, Corrosive to Metals 1, Aquatic Acute 1. Signal Word: DANGER.` },
+          { num: `3`, name: `Composition / Ingredients`, detail: `Sodium hypochlorite (12.5%), Sodium hydroxide (<1.5%), Water (balance).` },
+          { num: `4`, name: `First-Aid Measures`, detail: `Immediate flushing with emergency eyewash/shower for minimum 20 minutes. Call poison control or physician immediately.` },
+          { num: `5`, name: `Fire-Fighting Measures`, detail: `Not combustible; strong oxidizer decomposes when heated releasing chlorine and oxygen gas.` },
+          { num: `6`, name: `Accidental Release Measures`, detail: `Evacuate unequipped personnel. Dike spill; neutralize carefully with sodium bisulfite or sodium thiosulfate only by trained responders.` },
+          { num: `7`, name: `Handling & Storage`, detail: `Never mix with acids, toilet cleaners, or ammonia. Keep in cool, shaded, ventilated chemical containment.` },
+          { num: `8`, name: `Exposure Controls / PPE`, detail: `NIOSH-approved acid gas/chlorine respirator when mist or vapor exceeds limits; neoprene gloves and chemical boots.` },
+          { num: `9`, name: `Physical & Chemical Properties`, detail: `Clear pale greenish-yellow liquid; pungent chlorine odor; pH: 12.0–13.0; Specific Gravity: 1.20.` },
+          { num: `10`, name: `Stability & Reactivity`, detail: `Decomposes slowly with heat and UV light. Violent reaction with acids, ammonia, urea, and reducing agents.` },
+          { num: `11`, name: `Toxicological Information`, detail: `Corrosive to mucous membranes, respiratory tract, eyes, and skin.` },
+          { num: `12`, name: `Ecological Information`, detail: `Very toxic to aquatic life. Prevent entry into waterways and storm sewers.` },
+          { num: `13`, name: `Disposal Considerations`, detail: `Manage waste as hazardous corrosive material per federal/state RCRA regulations.` },
+          { num: `14`, name: `Transport Information`, detail: `UN1791, Hypochlorite solutions, Class 8 (Corrosive), Packing Group III.` },
+          { num: `15`, name: `Regulatory Information`, detail: `CERCLA RQ: 100 lbs (Sodium Hypochlorite); SARA 311/312 Corrosive.` },
+          { num: `16`, name: `Other Information`, detail: `NFPA Health: 3, Flammability: 0, Instability: 1, Special: OX.` }
+        ]
+      },
+      {
+        code: `IPA-70`,
+        title: `Isopropyl Alcohol 70% USP Technical Solvent`,
+        category: `Flammable Solvents`,
+        signalWord: `DANGER`,
+        cas: `67-63-0`,
+        manufacturer: `Fisher Chemical`,
+        revisionDate: `2025-07-03`,
+        pdfUrl: ``,
+        hazardSummary: `Highly flammable liquid and vapor (Category 2). Causes serious eye irritation. Vapors may cause drowsiness or dizziness.`,
+        ppeSummary: `Chemical safety goggles, nitrile or butyl rubber gloves, anti-static lab coat, and local exhaust ventilation away from ignition sources.`,
+        firstAidSummary: `Eyes: Flush with water for 15 minutes. Inhalation: Move to fresh air. Ingestion: Do not induce vomiting; obtain medical attention.`,
+        storageSummary: `Store in grounded, UL-listed flammable safety cabinet away from heat, sparks, open flames, and oxidizing agents.`,
+        sections: [
+          { num: `1`, name: `Identification`, detail: `Isopropyl Alcohol 70% v/v (2-Propanol); precision surface cleaner, electronics wipe, and laboratory solvent.` },
+          { num: `2`, name: `Hazard(s) Identification`, detail: `Flammable Liquid Category 2, Eye Irritation 2A, STOT SE 3 (CNS depression). Signal Word: DANGER.` },
+          { num: `3`, name: `Composition / Ingredients`, detail: `Isopropanol (70%), Purified Water (30%).` },
+          { num: `4`, name: `First-Aid Measures`, detail: `Remove from exposure; flush eyes for 15 minutes; wash skin thoroughly.` },
+          { num: `5`, name: `Fire-Fighting Measures`, detail: `Flash point: 18°C (closed cup). Use alcohol-resistant foam, dry chemical, or CO2.` },
+          { num: `6`, name: `Accidental Release Measures`, detail: `Eliminate all ignition sources. Absorb with non-combustible vermiculite using non-sparking tools.` },
+          { num: `7`, name: `Handling & Storage`, detail: `Bond and ground containers during transfer. Store in cool, well-ventilated flammable cabinet.` },
+          { num: `8`, name: `Exposure Controls / PPE`, detail: `OSHA PEL: 400 ppm TWA; ACGIH TLV: 200 ppm TWA. Wear nitrile gloves and safety goggles.` },
+          { num: `9`, name: `Physical & Chemical Properties`, detail: `Colorless volatile liquid; sharp alcohol odor; Boiling Point: 82°C; Vapor Density: 2.1 (air = 1).` },
+          { num: `10`, name: `Stability & Reactivity`, detail: `Stable. Incompatible with strong oxidizers, strong acids, and aldehydes.` },
+          { num: `11`, name: `Toxicological Information`, detail: `High vapor concentrations cause headache, nausea, and central nervous system depression.` },
+          { num: `12`, name: `Ecological Information`, detail: `Readily biodegradable; low bioaccumulation potential.` },
+          { num: `13`, name: `Disposal Considerations`, detail: `Ignitable hazardous waste (EPA D001). Dispose via licensed solvent recycler or incinerator.` },
+          { num: `14`, name: `Transport Information`, detail: `UN1219, Isopropanol, Class 3 (Flammable Liquid), Packing Group II.` },
+          { num: `15`, name: `Regulatory Information`, detail: `SARA 313 reportable (manufacturing by strong acid process); TSCA active.` },
+          { num: `16`, name: `Other Information`, detail: `NFPA Health: 1, Flammability: 3, Instability: 0.` }
+        ]
+      },
+      {
+        code: `HCl-31`,
+        title: `Hydrochloric Acid 31.45% (Muriatic Acid Solution)`,
+        category: `Corrosive Acids`,
+        signalWord: `DANGER`,
+        cas: `7647-01-0`,
+        manufacturer: `Univertical Industrial Chemicals`,
+        revisionDate: `2025-11-01`,
+        pdfUrl: ``,
+        hazardSummary: `Causes severe skin burns and eye damage. May cause respiratory irritation. Corrosive to metals; reacts with active metals to liberate flammable hydrogen gas.`,
+        ppeSummary: `Full chemical face shield + splash goggles, acid-resistant Viton or neoprene gloves, acid apron, and fume hood / local exhaust.`,
+        firstAidSummary: `Emergency eyewash/safety shower for minimum 20 minutes. Seek immediate emergency medical attention for all exposures.`,
+        storageSummary: `Store in dedicated ventilated acid cabinet with secondary containment, strictly segregated from bases, bleach, and cyanides.`,
+        sections: [
+          { num: `1`, name: `Identification`, detail: `Hydrochloric Acid 31.45% (20° Baumé Muriatic Acid); pH adjustment, descaling, and pickling reagent.` },
+          { num: `2`, name: `Hazard(s) Identification`, detail: `Skin Corrosion 1B, Eye Damage 1, STOT SE 3, Corrosive to Metals 1. Signal Word: DANGER.` },
+          { num: `3`, name: `Composition / Ingredients`, detail: `Hydrogen chloride (31.45%), Water (68.55%).` },
+          { num: `4`, name: `First-Aid Measures`, detail: `Flush affected tissues continuously for 20+ minutes. Never give anything by mouth to an unconscious person.` },
+          { num: `5`, name: `Fire-Fighting Measures`, detail: `Non-flammable. Heating releases toxic hydrogen chloride gas; contact with metals evolves hydrogen.` },
+          { num: `6`, name: `Accidental Release Measures`, detail: `Evacuate area; wear full acid PPE; dike and neutralize cautiously with soda ash or calcium carbonate.` },
+          { num: `7`, name: `Handling & Storage`, detail: `Always add acid slowly to water, never water to acid. Store below 30°C in acid-resistant vessels.` },
+          { num: `8`, name: `Exposure Controls / PPE`, detail: `OSHA Ceiling Limit: 5 ppm. Acid-gas cartridge respirator if airborne mist/fume occurs.` },
+          { num: `9`, name: `Physical & Chemical Properties`, detail: `Clear to pale yellow fuming liquid; pungent choking odor; pH < 1.0; Specific Gravity: 1.16.` },
+          { num: `10`, name: `Stability & Reactivity`, detail: `Exothermic reaction with bases; evolves chlorine with oxidizers/hypochlorites.` },
+          { num: `11`, name: `Toxicological Information`, detail: `Severe corrosive destruction of skin, eyes, and upper respiratory mucosa.` },
+          { num: `12`, name: `Ecological Information`, detail: `Harmful to aquatic life due to acute pH depression.` },
+          { num: `13`, name: `Disposal Considerations`, detail: `Corrosive hazardous waste (EPA D002) unless neutralized under permitted wastewater guidelines.` },
+          { num: `14`, name: `Transport Information`, detail: `UN1789, Hydrochloric acid, Class 8 (Corrosive), Packing Group II.` },
+          { num: `15`, name: `Regulatory Information`, detail: `CERCLA RQ: 5,000 lbs; SARA 313 (acid aerosols).` },
+          { num: `16`, name: `Other Information`, detail: `NFPA Health: 3, Flammability: 0, Instability: 1.` }
+        ]
+      },
+      {
+        code: `ACET-99`,
+        title: `Acetone Technical Grade (99.5% Pure Solvent)`,
+        category: `Flammable Solvents`,
+        signalWord: `DANGER`,
+        cas: `67-64-1`,
+        manufacturer: `Brenntag Industrial`,
+        revisionDate: `2025-06-20`,
+        pdfUrl: ``,
+        hazardSummary: `Extremely flammable liquid and vapor (Category 2). Causes serious eye irritation. Repeated exposure may cause skin dryness or cracking.`,
+        ppeSummary: `Splash goggles, butyl rubber gloves (nitrile degrades rapidly), flame-resistant workwear, and explosion-proof ventilation.`,
+        firstAidSummary: `Eyes: Irrigate 15 minutes. Inhalation: Fresh air; monitor breathing. Skin: Wash with soap and water; apply emollient.`,
+        storageSummary: `Store in grounded flammable storage cabinet in cool, spark-free zone away from oxidizers and halogenated compounds.`,
+        sections: [
+          { num: `1`, name: `Identification`, detail: `Acetone (2-Propanone, Dimethyl Ketone); industrial degreasing, resin thinning, and coating removal solvent.` },
+          { num: `2`, name: `Hazard(s) Identification`, detail: `Flammable Liquid 2, Eye Irritation 2A, STOT SE 3. Signal Word: DANGER.` },
+          { num: `3`, name: `Composition / Ingredients`, detail: `Acetone (>= 99.5%).` },
+          { num: `4`, name: `First-Aid Measures`, detail: `Move to fresh air immediately on dizziness. Flush eyes thoroughly.` },
+          { num: `5`, name: `Fire-Fighting Measures`, detail: `Flash point: -20°C. Vapors heavier than air and may travel to distant ignition source. Use dry chemical or CO2.` },
+          { num: `6`, name: `Accidental Release Measures`, detail: `Shut off ignition sources; ventilate floor level; absorb with inert absorbent.` },
+          { num: `7`, name: `Handling & Storage`, detail: `Ground all transfer drums and nozzles. Keep away from open flame and static discharge.` },
+          { num: `8`, name: `Exposure Controls / PPE`, detail: `OSHA PEL: 1,000 ppm TWA; ACGIH TLV: 250 ppm TWA. Use butyl rubber gloves.` },
+          { num: `9`, name: `Physical & Chemical Properties`, detail: `Clear colorless liquid; sweet pungent odor; Boiling Point: 56°C; Flash Point: -20°C.` },
+          { num: `10`, name: `Stability & Reactivity`, detail: `Stable; reacts violently with strong oxidizers, peroxides, and chloroform + base mixtures.` },
+          { num: `11`, name: `Toxicological Information`, detail: `Moderate eye irritant; high inhalation causes narcosis.` },
+          { num: `12`, name: `Ecological Information`, detail: `Readily biodegradable; low aquatic toxicity.` },
+          { num: `13`, name: `Disposal Considerations`, detail: `EPA Hazardous Waste D001 / U002. Incinerate or reclaim via licensed contractor.` },
+          { num: `14`, name: `Transport Information`, detail: `UN1090, Acetone, Class 3 (Flammable Liquid), Packing Group II.` },
+          { num: `15`, name: `Regulatory Information`, detail: `CERCLA RQ: 5,000 lbs; Exempt VOC under US EPA rules.` },
+          { num: `16`, name: `Other Information`, detail: `NFPA Health: 1, Flammability: 3, Instability: 0.` }
+        ]
+      },
+      {
+        code: `WD40-MUP`,
+        title: `WD-40 Multi-Use Product (Aerosol Penetrant & Lubricant)`,
+        category: `Lubricants & Maintenance`,
+        signalWord: `DANGER`,
+        cas: `64742-47-8`,
+        manufacturer: `WD-40 Company`,
+        revisionDate: `2025-05-14`,
+        pdfUrl: ``,
+        hazardSummary: `Extremely flammable aerosol; pressurized container may burst if heated. May be fatal if swallowed and enters airways (Aspiration Hazard).`,
+        ppeSummary: `Safety glasses during overhead spraying; nitrile gloves for repeated skin contact; ensure mechanical ventilation in enclosed spaces.`,
+        firstAidSummary: `Ingestion: Do NOT induce vomiting (aspiration risk); call physician immediately. Eyes: Flush with water 15 minutes. Inhalation: Fresh air.`,
+        storageSummary: `Store below 49°C (120°F) away from open flames, hot surfaces, and direct sunlight. Do not puncture or incinerate cans.`,
+        sections: [
+          { num: `1`, name: `Identification`, detail: `WD-40 Multi-Use Product Aerosol; moisture displacement, corrosion inhibitor, and penetrating lubricant.` },
+          { num: `2`, name: `Hazard(s) Identification`, detail: `Flammable Aerosol 1, Gas Under Pressure, Aspiration Hazard 1, STOT SE 3. Signal Word: DANGER.` },
+          { num: `3`, name: `Composition / Ingredients`, detail: `Aliphatic Hydrocarbon (45–50%), Petroleum Base Oil (<35%), LVP Aliphatic Hydrocarbon (12–18%), Carbon Dioxide propellant (2–3%).` },
+          { num: `4`, name: `First-Aid Measures`, detail: `Do not induce vomiting if swallowed due to chemical pneumonitis risk.` },
+          { num: `5`, name: `Fire-Fighting Measures`, detail: `Use CO2, dry chemical, or foam. Cool exposed aerosol cans with water spray from safe distance.` },
+          { num: `6`, name: `Accidental Release Measures`, detail: `Eliminate ignition sources; wipe up oil film with absorbent pads to prevent slip hazards.` },
+          { num: `7`, name: `Handling & Storage`, detail: `Do not spray near energized electrical arcs or welding torches.` },
+          { num: `8`, name: `Exposure Controls / PPE`, detail: `General exhaust ventilation; safety glasses and oil-resistant gloves.` },
+          { num: `9`, name: `Physical & Chemical Properties`, detail: `Amber aerosol spray; mild characteristic petroleum odor; Flash Point (concentrate): 47°C.` },
+          { num: `10`, name: `Stability & Reactivity`, detail: `Stable; avoid strong oxidizing agents.` },
+          { num: `11`, name: `Toxicological Information`, detail: `Aspiration of liquid into lungs causes severe chemical pneumonitis.` },
+          { num: `12`, name: `Ecological Information`, detail: `Contains petroleum distillates; prevent release to drains and soil.` },
+          { num: `13`, name: `Disposal Considerations`, detail: `Depressurize/empty aerosol cans per local hazardous/universal waste rules.` },
+          { num: `14`, name: `Transport Information`, detail: `UN1950, Aerosols, Flammable, Class 2.1 (Limited Quantity in retail cases).` },
+          { num: `15`, name: `Regulatory Information`, detail: `CARB & OTC VOC compliant formulation.` },
+          { num: `16`, name: `Other Information`, detail: `NFPA Health: 1, Flammability: 4 (Aerosol), Instability: 0.` }
+        ]
+      },
+      {
+        code: `SG-IND`,
+        title: `Simple Green Industrial Cleaner & Degreaser`,
+        category: `Cleaning & Janitorial`,
+        signalWord: `CAUTION`,
+        cas: `Mixture (Ethoxylated Alcohol / Sodium Citrate)`,
+        manufacturer: `Sunshine Makers, Inc.`,
+        revisionDate: `2025-08-09`,
+        pdfUrl: ``,
+        hazardSummary: `Mild eye irritant (Category 2B). Non-flammable, biodegradable water-based cleaner.`,
+        ppeSummary: `Safety glasses during pressure washing or dilution mixing; waterproof gloves for prolonged immersion.`,
+        firstAidSummary: `Eyes: Flush with water for 15 minutes. Skin: Rinse with water. Ingestion: Drink water and contact medical personnel if discomfort occurs.`,
+        storageSummary: `Store between 0°C and 43°C in tightly sealed original containers. Keep from freezing.`,
+        sections: [
+          { num: `1`, name: `Identification`, detail: `Simple Green All-Purpose Industrial Cleaner & Degreaser; water-soluble maintenance cleaner.` },
+          { num: `2`, name: `Hazard(s) Identification`, detail: `Eye Irritation Category 2B. Signal Word: CAUTION / WARNING.` },
+          { num: `3`, name: `Composition / Ingredients`, detail: `Water (>75%), C9-11 Alcohols Ethoxylated (1–5%), Sodium Citrate (1–5%), Tetrasodium Glutamate Diacetate (<1%).` },
+          { num: `4`, name: `First-Aid Measures`, detail: `Irrigate eyes with clean water for 15 minutes.` },
+          { num: `5`, name: `Fire-Fighting Measures`, detail: `Non-flammable aqueous mixture.` },
+          { num: `6`, name: `Accidental Release Measures`, detail: `Mop or absorb with inert material; rinse floor thoroughly to eliminate slip hazard.` },
+          { num: `7`, name: `Handling & Storage`, detail: `No special precautions; avoid freezing temperatures.` },
+          { num: `8`, name: `Exposure Controls / PPE`, detail: `Safety glasses where splashing is possible.` },
+          { num: `9`, name: `Physical & Chemical Properties`, detail: `Clear green liquid; sassafras odor; pH: 8.5–9.5; Specific Gravity: 1.02.` },
+          { num: `10`, name: `Stability & Reactivity`, detail: `Stable; avoid mixing with strong acids or oxidizers.` },
+          { num: `11`, name: `Toxicological Information`, detail: `Low oral and dermal toxicity; mild reversible eye irritation.` },
+          { num: `12`, name: `Ecological Information`, detail: `Readily biodegradable per OECD 301D.` },
+          { num: `13`, name: `Disposal Considerations`, detail: `Flush diluted solution in accordance with local pretreatment sewer permits.` },
+          { num: `14`, name: `Transport Information`, detail: `Not DOT regulated.` },
+          { num: `15`, name: `Regulatory Information`, detail: `TSCA listed; no SARA 313 reportable ingredients.` },
+          { num: `16`, name: `Other Information`, detail: `NFPA Health: 1, Flammability: 0, Instability: 0.` }
+        ]
+      },
+      {
+        code: `NAOH-50`,
+        title: `Sodium Hydroxide 50% Caustic Soda Liquid`,
+        category: `Corrosive Bases`,
+        signalWord: `DANGER`,
+        cas: `1310-73-2`,
+        manufacturer: `Dow Chemical`,
+        revisionDate: `2025-10-15`,
+        pdfUrl: ``,
+        hazardSummary: `Causes severe skin burns and permanent eye damage (Category 1A). Corrosive to aluminum, zinc, and tin, liberating explosive hydrogen gas.`,
+        ppeSummary: `Full chemical goggles + face shield, butyl/neoprene gauntlet gloves, rubber apron, and chemical boots.`,
+        firstAidSummary: `Immediate continuous flushing with water for 30 minutes. Do NOT attempt chemical neutralization on skin or eyes. Immediate hospital transport.`,
+        storageSummary: `Store above 16°C (freezes at ~12°C) in steel or HDPE tanks segregated from acids and amphoteric metals.`,
+        sections: [
+          { num: `1`, name: `Identification`, detail: `Sodium Hydroxide 50% Aqueous Solution (Caustic Soda); neutralization, CIP cleaning, and process chemical.` },
+          { num: `2`, name: `Hazard(s) Identification`, detail: `Skin Corrosion 1A, Eye Damage 1, Corrosive to Metals 1. Signal Word: DANGER.` },
+          { num: `3`, name: `Composition / Ingredients`, detail: `Sodium hydroxide (50%), Water (50%).` },
+          { num: `4`, name: `First-Aid Measures`, detail: `Continuous 30-minute water irrigation; alkali burns penetrate deeply.` },
+          { num: `5`, name: `Fire-Fighting Measures`, detail: `Non-combustible; generates intense heat on dilution with water.` },
+          { num: `6`, name: `Accidental Release Measures`, detail: `Restrict area; dike spill; pump to salvage container or neutralize slowly with dilute acid by hazmat team.` },
+          { num: `7`, name: `Handling & Storage`, detail: `Keep lines heat-traced above 16°C to prevent crystallization.` },
+          { num: `8`, name: `Exposure Controls / PPE`, detail: `OSHA PEL: 2 mg/m3; ACGIH Ceiling: 2 mg/m3.` },
+          { num: `9`, name: `Physical & Chemical Properties`, detail: `Clear viscous liquid; odorless; pH: 14.0; Specific Gravity: 1.53.` },
+          { num: `10`, name: `Stability & Reactivity`, detail: `Exothermic reaction with water and acids; generates hydrogen on aluminum/zinc.` },
+          { num: `11`, name: `Toxicological Information`, detail: `Extreme liquefactive necrosis of skin and ocular tissue.` },
+          { num: `12`, name: `Ecological Information`, detail: `Toxic to aquatic organisms due to high alkalinity.` },
+          { num: `13`, name: `Disposal Considerations`, detail: `EPA Corrosive Waste D002.` },
+          { num: `14`, name: `Transport Information`, detail: `UN1824, Sodium hydroxide solution, Class 8 (Corrosive), Packing Group II.` },
+          { num: `15`, name: `Regulatory Information`, detail: `CERCLA RQ: 1,000 lbs.` },
+          { num: `16`, name: `Other Information`, detail: `NFPA Health: 3, Flammability: 0, Instability: 1.` }
+        ]
+      }
+    ];
+
+    let allSdsRecords = DEFAULT_SDS_RECORDS.slice();
+    let filteredSdsRecords = allSdsRecords.slice();
+    let selectedIndex = 0;
+    let currentViewerMode = 'summary';
+
+    function escapeHtml(value) {
+      const str = String(value == null ? `` : value);
+      return str
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function deriveCodeFromTitle(rawName, idx) {
+      const cleaned = String(rawName || ``)
+        .replace(/\.pdf$/i, ``)
+        .replace(/[_-]+/g, ` `)
+        .trim();
+      if (!cleaned) return `SDS-${idx + 1}`;
+      if (cleaned.length <= 18) return cleaned;
+      const words = cleaned.split(/\s+/).slice(0, 2).join(` `);
+      return words.length <= 20 ? words : cleaned.slice(0, 18);
+    }
+
+    function deriveTitleFromPath(rawPath) {
+      const base = String(rawPath || ``).split(`/`).pop() || `Untitled SDS Sheet`;
+      return base.replace(/\.pdf$/i, ``).replace(/[_-]+/g, ` `).trim();
+    }
+
+    function normalizeManifestEntry(entry, idx) {
+      if (typeof entry === `string`) {
+        const title = deriveTitleFromPath(entry);
+        return {
+          code: deriveCodeFromTitle(title, idx),
+          title: title,
+          category: `Repository SDS`,
+          signalWord: `REVIEW SDS`,
+          cas: `See Full PDF`,
+          manufacturer: `See Full PDF`,
+          revisionDate: `Current`,
+          pdfUrl: entry,
+          hazardSummary: `Open Full SDS Document tab to inspect manufacturer GHS hazard statements and precautions.`,
+          ppeSummary: `Verify eye, hand, and respiratory PPE in Section 8 of the attached SDS sheet before handling.`,
+          firstAidSummary: `Follow emergency flushing and medical guidance detailed in Section 4 of the attached SDS sheet.`,
+          storageSummary: `Confirm compatible containment and segregation rules in Section 7 of the attached SDS sheet.`,
+          sections: [
+            { num: `1–16`, name: `Full PDF Attached`, detail: `Complete OSHA HazCom 16-section documentation is available in the Full SDS Document viewer tab.` }
+          ]
+        };
+      }
+
+      const rawTitle = entry.title || entry.name || entry.chemical || entry.chemicalName || deriveTitleFromPath(entry.filename || entry.file || entry.path || entry.url);
+      const rawCode = entry.code || entry.sdsCode || entry.label || entry.id || deriveCodeFromTitle(rawTitle, idx);
+      const pdfUrl = entry.url || entry.path || entry.href || entry.file || entry.filename || ``;
+
+      const defaultSections = [
+        { num: `1`, name: `Identification`, detail: `${rawTitle} (${rawCode}).` },
+        { num: `2`, name: `Hazard(s) Identification`, detail: entry.hazardSummary || entry.hazard || `Review Full SDS Document for complete GHS hazard classification.` },
+        { num: `4`, name: `First-Aid Measures`, detail: entry.firstAidSummary || entry.firstAid || `See Section 4 of the Full SDS Document.` },
+        { num: `7`, name: `Handling & Storage`, detail: entry.storageSummary || entry.storage || `See Section 7 of the Full SDS Document.` },
+        { num: `8`, name: `Exposure Controls / PPE`, detail: entry.ppeSummary || entry.ppe || `See Section 8 of the Full SDS Document.` }
+      ];
+
+      return {
+        code: String(rawCode),
+        title: String(rawTitle),
+        category: String(entry.category || entry.group || entry.department || entry.hazardClass || `General Industrial`),
+        signalWord: String(entry.signalWord || entry.signal || `SDS`),
+        cas: String(entry.cas || entry.casNumber || `See Full SDS`),
+        manufacturer: String(entry.manufacturer || entry.supplier || entry.vendor || `See Full SDS`),
+        revisionDate: String(entry.revisionDate || entry.updated || entry.date || `Current`),
+        pdfUrl: String(pdfUrl),
+        hazardSummary: String(entry.hazardSummary || entry.hazard || `Consult the Full SDS Document tab for detailed GHS hazard classifications and H-statements.`),
+        ppeSummary: String(entry.ppeSummary || entry.ppe || `Consult Section 8 of the Full SDS Document for required eye, glove, and respiratory controls.`),
+        firstAidSummary: String(entry.firstAidSummary || entry.firstAid || `Consult Section 4 of the Full SDS Document for emergency exposure response.`),
+        storageSummary: String(entry.storageSummary || entry.storage || `Consult Section 7 and Section 6 for safe storage, incompatibilities, and spill response.`),
+        sections: Array.isArray(entry.sections) && entry.sections.length > 0 ? entry.sections : defaultSections
+      };
+    }
+
+    function populateCategoryOptions() {
+      const selectEl = document.getElementById('sds-category-select');
+      if (!selectEl) return;
+
+      const currentVal = selectEl.value || `ALL`;
+      const cats = Array.from(new Set(allSdsRecords.map(function (r) { return r.category; }))).sort();
+
+      let optionsHtml = `<option value="ALL">All Categories</option>`;
+      for (let i = 0; i < cats.length; i++) {
+        optionsHtml += `<option value="${escapeHtml(cats[i])}">${escapeHtml(cats[i])}</option>`;
+      }
+      selectEl.innerHTML = optionsHtml;
+      if (cats.indexOf(currentVal) !== -1) {
+        selectEl.value = currentVal;
+      } else {
+        selectEl.value = `ALL`;
+      }
+    }
+
+    function getSignalTagClass(signalWord) {
+      const upper = String(signalWord || ``).toUpperCase();
+      if (upper.indexOf(`DANGER`) !== -1) return `signal-tag signal-tag--danger`;
+      if (upper.indexOf(`WARNING`) !== -1) return `signal-tag signal-tag--warning`;
+      return `signal-tag signal-tag--caution`;
+    }
+
+    function renderSdsList() {
+      const listEl = document.getElementById('sds-list-container');
+      const totalEl = document.getElementById('metric-total');
+      const matchingEl = document.getElementById('metric-matching');
+      const countBadgeEl = document.getElementById('list-count-badge');
+
+      if (totalEl) totalEl.textContent = String(allSdsRecords.length);
+      if (matchingEl) matchingEl.textContent = String(filteredSdsRecords.length);
+      if (countBadgeEl) {
+        countBadgeEl.textContent = `${filteredSdsRecords.length} ${filteredSdsRecords.length === 1 ? `Sheet` : `Sheets`}`;
+      }
+
+      if (!listEl) return;
+
+      if (filteredSdsRecords.length === 0) {
+        listEl.innerHTML = `
+          <div class="empty-state">
+            <p class="empty-state-title">No Matching SDS Sheets Found</p>
+            <p class="empty-state-desc">
+              No chemical names, SDS codes, or categories match your current filter. Clear the search filter to display the full master binder.
+            </p>
+            <button type="button" class="btn-industrial" onclick="resetSdsFilters()">Reset filter</button>
+          </div>
+        `;
+        return;
+      }
+
+      let html = ``;
+      for (let i = 0; i < filteredSdsRecords.length; i++) {
+        const item = filteredSdsRecords[i];
+        const isSelected = i === selectedIndex;
+        html += `
+          <button
+            type="button"
+            role="listitem"
+            class="sds-row-card${isSelected ? ` is-selected` : ``}"
+            onclick="selectSdsItem(${i})"
+            aria-pressed="${isSelected ? `true` : `false`}"
+          >
+            <span class="sds-code-badge">${escapeHtml(item.code)}</span>
+            <span class="sds-row-body">
+              <span class="sds-row-title">${escapeHtml(item.title)}</span>
+              <span class="sds-row-meta">
+                <span class="sds-row-category">${escapeHtml(item.category)}</span>
+                <span class="${getSignalTagClass(item.signalWord)}">${escapeHtml(item.signalWord)}</span>
+              </span>
+            </span>
+          </button>
+        `;
+      }
+      listEl.innerHTML = html;
+    }
+
+    function renderViewer() {
+      const codeBadgeEl = document.getElementById('viewer-code-badge');
+      const docTitleEl = document.getElementById('viewer-doc-title');
+      const docSubEl = document.getElementById('viewer-doc-subtitle');
+      const signalEl = document.getElementById('viewer-signal');
+      const casEl = document.getElementById('viewer-cas');
+      const mfgEl = document.getElementById('viewer-manufacturer');
+      const revEl = document.getElementById('viewer-revision');
+      const selectedBadgeEl = document.getElementById('viewer-selected-badge');
+
+      const hazardEl = document.getElementById('summary-hazard');
+      const ppeEl = document.getElementById('summary-ppe');
+      const firstAidEl = document.getElementById('summary-firstaid');
+      const storageEl = document.getElementById('summary-storage');
+      const oshaBannerCodeEl = document.getElementById('osha-banner-code');
+      const oshaListEl = document.getElementById('osha-sections-list');
+
+      const iframeEl = document.getElementById('sds-pdf-iframe');
+      const pdfFileDisplayEl = document.getElementById('pdf-filename-display');
+      const pdfUnavailableEl = document.getElementById('pdf-unavailable-notice');
+
+      if (filteredSdsRecords.length === 0 || !filteredSdsRecords[selectedIndex]) {
+        if (codeBadgeEl) codeBadgeEl.textContent = `NONE`;
+        if (docTitleEl) docTitleEl.textContent = `No SDS Sheet Selected`;
+        if (docSubEl) docSubEl.textContent = `Adjust search or category filter to view an SDS sheet.`;
+        if (signalEl) signalEl.textContent = `—`;
+        if (casEl) casEl.textContent = `—`;
+        if (mfgEl) mfgEl.textContent = `—`;
+        if (revEl) revEl.textContent = `—`;
+        if (selectedBadgeEl) selectedBadgeEl.textContent = `No Selection`;
+        if (hazardEl) hazardEl.textContent = `—`;
+        if (ppeEl) ppeEl.textContent = `—`;
+        if (firstAidEl) firstAidEl.textContent = `—`;
+        if (storageEl) storageEl.textContent = `—`;
+        if (oshaListEl) oshaListEl.innerHTML = ``;
+        if (iframeEl) {
+          iframeEl.classList.add('is-hidden');
+          iframeEl.removeAttribute('src');
+        }
+        if (pdfUnavailableEl) pdfUnavailableEl.classList.remove('is-hidden');
+        return;
+      }
+
+      const item = filteredSdsRecords[selectedIndex];
+      if (codeBadgeEl) codeBadgeEl.textContent = item.code;
+      if (docTitleEl) docTitleEl.textContent = item.title;
+      if (docSubEl) docSubEl.textContent = item.category;
+      if (signalEl) signalEl.textContent = item.signalWord;
+      if (casEl) casEl.textContent = item.cas;
+      if (mfgEl) mfgEl.textContent = item.manufacturer;
+      if (revEl) revEl.textContent = item.revisionDate;
+      if (selectedBadgeEl) selectedBadgeEl.textContent = item.code;
+
+      if (hazardEl) hazardEl.textContent = item.hazardSummary;
+      if (ppeEl) ppeEl.textContent = item.ppeSummary;
+      if (firstAidEl) firstAidEl.textContent = item.firstAidSummary;
+      if (storageEl) storageEl.textContent = item.storageSummary;
+      if (oshaBannerCodeEl) oshaBannerCodeEl.textContent = item.code;
+
+      if (oshaListEl) {
+        let secHtml = ``;
+        for (let i = 0; i < item.sections.length; i++) {
+          const sec = item.sections[i];
+          secHtml += `
+            <div class="osha-section-row">
+              <div class="osha-section-title">Section ${escapeHtml(sec.num)}: ${escapeHtml(sec.name)}</div>
+              <div class="osha-section-content">${escapeHtml(sec.detail)}</div>
+            </div>
+          `;
+        }
+        oshaListEl.innerHTML = secHtml;
+      }
+
+      if (pdfFileDisplayEl) {
+        pdfFileDisplayEl.textContent = item.pdfUrl ? `${item.code} — ${item.pdfUrl}` : `${item.code} — Full SDS Sheet`;
+      }
+
+      if (item.pdfUrl) {
+        if (iframeEl) {
+          iframeEl.classList.remove('is-hidden');
+          iframeEl.src = item.pdfUrl;
+        }
+        if (pdfUnavailableEl) pdfUnavailableEl.classList.add('is-hidden');
+      } else {
+        if (iframeEl) {
+          iframeEl.classList.add('is-hidden');
+          iframeEl.removeAttribute('src');
+        }
+        if (pdfUnavailableEl) pdfUnavailableEl.classList.remove('is-hidden');
+      }
+    }
+
+    function applyFilters() {
+      const searchInput = document.getElementById('sds-search-input');
+      const categorySelect = document.getElementById('sds-category-select');
+      const query = searchInput ? searchInput.value.trim().toLowerCase() : ``;
+      const cat = categorySelect ? categorySelect.value : `ALL`;
+
+      const previouslySelected = filteredSdsRecords[selectedIndex] || null;
+
+      filteredSdsRecords = allSdsRecords.filter(function (item) {
+        const matchesCat = cat === `ALL` || item.category === cat;
+        if (!matchesCat) return false;
+        if (!query) return true;
+        const haystack = [
+          item.code,
+          item.title,
+          item.category,
+          item.cas,
+          item.manufacturer,
+          item.signalWord,
+          item.hazardSummary
+        ].join(` `).toLowerCase();
+        return haystack.indexOf(query) !== -1;
+      });
+
+      if (previouslySelected) {
+        const newIdx = filteredSdsRecords.indexOf(previouslySelected);
+        selectedIndex = newIdx !== -1 ? newIdx : 0;
+      } else {
+        selectedIndex = 0;
+      }
+
+      renderSdsList();
+      renderViewer();
+    }
+
+    function handleSearchInput() {
+      applyFilters();
+    }
+
+    function handleCategoryChange() {
+      applyFilters();
+    }
+
+    function resetSdsFilters() {
+      const searchInput = document.getElementById('sds-search-input');
+      const categorySelect = document.getElementById('sds-category-select');
+      if (searchInput) searchInput.value = ``;
+      if (categorySelect) categorySelect.value = `ALL`;
+      selectedIndex = 0;
+      applyFilters();
+    }
+
+    function selectSdsItem(index) {
+      if (index < 0 || index >= filteredSdsRecords.length) return;
+      selectedIndex = index;
+      const item = filteredSdsRecords[selectedIndex];
+      if (item && item.pdfUrl && currentViewerMode !== 'pdf') {
+        setViewerMode('pdf');
+      }
+      renderSdsList();
+      renderViewer();
+    }
+
+    function setViewerMode(mode) {
+      currentViewerMode = mode === 'pdf' ? 'pdf' : 'summary';
+      const summaryPane = document.getElementById('summary-view-pane');
+      const pdfPane = document.getElementById('pdf-view-pane');
+      const tabSummary = document.getElementById('tab-summary-btn');
+      const tabPdf = document.getElementById('tab-pdf-btn');
+
+      if (currentViewerMode === 'pdf') {
+        if (summaryPane) summaryPane.classList.add('is-hidden');
+        if (pdfPane) pdfPane.classList.remove('is-hidden');
+        if (tabSummary) {
+          tabSummary.classList.remove('btn-industrial--active');
+          tabSummary.classList.add('btn-industrial--secondary');
+          tabSummary.setAttribute('aria-selected', 'false');
+        }
+        if (tabPdf) {
+          tabPdf.classList.add('btn-industrial--active');
+          tabPdf.classList.remove('btn-industrial--secondary');
+          tabPdf.setAttribute('aria-selected', 'true');
+        }
+      } else {
+        if (summaryPane) summaryPane.classList.remove('is-hidden');
+        if (pdfPane) pdfPane.classList.add('is-hidden');
+        if (tabSummary) {
+          tabSummary.classList.add('btn-industrial--active');
+          tabSummary.classList.remove('btn-industrial--secondary');
+          tabSummary.setAttribute('aria-selected', 'true');
+        }
+        if (tabPdf) {
+          tabPdf.classList.remove('btn-industrial--active');
+          tabPdf.classList.add('btn-industrial--secondary');
+          tabPdf.setAttribute('aria-selected', 'false');
+        }
+      }
+    }
+
+    async function loadManifest() {
+      try {
+        const response = await fetch('pdf-manifest.json', { cache: 'no-store' });
+        if (!response.ok) return;
+        const data = await response.json();
+        let rawList = [];
+        if (Array.isArray(data)) {
+          rawList = data;
+        } else if (data && typeof data === `object`) {
+          rawList = data.pdfs || data.files || data.sheets || data.documents || data.items || data.records || [];
+        }
+        if (Array.isArray(rawList) && rawList.length > 0) {
+          allSdsRecords = rawList.map(normalizeManifestEntry);
+          filteredSdsRecords = allSdsRecords.slice();
+          selectedIndex = 0;
+          populateCategoryOptions();
+          renderSdsList();
+          renderViewer();
+          if (filteredSdsRecords[0] && filteredSdsRecords[0].pdfUrl) {
+            setViewerMode('pdf');
+          }
+        }
+      } catch (err) {
+        // Offline / local fallback remains active seamlessly
+      }
+    }
+
+    populateCategoryOptions();
+    renderSdsList();
+    renderViewer();
+    loadManifest();
+  </script>
+</body>
+</html>
